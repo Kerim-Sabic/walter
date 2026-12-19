@@ -1,0 +1,6 @@
+# Keep text files with LF line endings and never convert the compressed resource files.
+* text=auto eol=lf
+*.bin binary
+*.woff2 binary
+*.png binary
+*.jpg binary

@@ -1,0 +1,4 @@
+# Static site: no build step. Netlify publishes the site/ folder as it is in the repository.
+# Response headers (security policy, caching) are in site/_headers.
+[build]
+  publish = "site"

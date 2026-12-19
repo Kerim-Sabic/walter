@@ -1,0 +1,35 @@
+# Netlify response headers (also applied by tools/serve.mjs, so local tests run with the same rules).
+# The policy keeps every request on this site: no CDN, no analytics, no outside fonts. Inline scripts are needed by the
+# viewer pages, which run as srcdoc and blob: frames of index.html.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; frame-src 'self' blob:; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# Resource files are named by the SHA-256 of their content, so they never change: cache them for a year.
+/a/*
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: application/octet-stream
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/manifest.json
+  Cache-Control: no-cache
+
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
+/live.js
+  Cache-Control: no-cache
+
+/handoff.js
+  Cache-Control: no-cache
+
+/live.css
+  Cache-Control: no-cache

@@ -1,0 +1,21 @@
+// Quick check: the cover opens, the first view needs only a few requests, the 3D viewer starts with a visible download
+// indicator, and a download is byte-exact.
+const {run, assert} = require('./harness.cjs')
+run('smoke', async ({p, shot, ready, close, download, hashOf, sha}) => {
+  const res = await p.evaluate(() => performance.getEntriesByType('resource').map(r => [r.name.split('/').slice(3).join('/'), r.encodedBodySize]))
+  console.log('start page:', res.length, 'requests after load,', Math.round(res.reduce((s, r) => s + r[1], 0) / 1024), 'KiB')
+  await shot('home')
+  const pdf = await download(p.locator('nav [data-download]'))
+  assert.equal(sha(pdf.bytes), hashOf('Photonion-Garage-A1.pdf'))
+  assert.equal(pdf.name, 'Photonion-Garage-A1.pdf')
+  await p.click('nav [data-open="mode=split"]')
+  await p.locator('#net').waitFor({timeout: 30000})
+  const text = await p.locator('#net').innerText()
+  assert(/Loading survey data · [\d.]+ of [\d.]+ MB/.test(text), text)
+  await shot('loading')
+  await ready('A1')
+  await p.locator('#net').waitFor({state: 'hidden', timeout: 60000})
+  await shot('viewer')
+  await close()
+  console.log('download indicator shown while loading:', text)
+})

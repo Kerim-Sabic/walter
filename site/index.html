@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Photonion Live · Scan to BIM for Walter AEC</title>
+<meta name="description" content="Photonion scan-to-BIM review for Walter AEC: compare public survey scans with the reconstructed model, check clearance and element evidence, and export IFC, GLB, BCF and CSV files. A public benchmark demonstration.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="live.css"></head><body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 17v4h16v-4"/></symbol>
+</defs></svg>
+<header><div>
+<a class="brand" href="#top"><svg viewBox="0 0 34 36"><path fill="currentColor" d="M1 10 17 1l16 9-16 9L1 10Zm0 4 14 8v13L1 27zm18 8 14-8v7l-14 8z"/><path d="m11 10 6-3.4 6 3.4-6 3.4z" fill="#8be553"/></svg>Photonion<span>Prepared for Walter AEC</span></a>
+
+<nav><button data-open="mode=split">3D model</button><button data-open="section">Clearance</button><button data-open="quality">Evidence</button><a href="#handoff">Files</a><button data-download="Photonion-Garage-A1.pdf">Brief ↓</button><button id="tour" class="cta"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3 15 9 5 15Z" fill="currentColor" stroke="none"/></svg>Start tour</button></nav>
+</div></header>
+<main id="top">
+<noscript><p class="notice">This review needs JavaScript. The credits are in <a href="NOTICE.txt">NOTICE.txt</a>.</p></noscript>
+<div class="notice" id="linkNote" role="alert" hidden><p></p><button>Show the start page</button></div>
+<div class="intro row"><div><div class="label tag"><span class="org">Walter AEC</span><span class="note">Underground garage &nbsp; / &nbsp; A1</span></div><h1>From point cloud to BIM</h1></div>
+<p>Drag the divider to compare the scan and model. Choose a view below to inspect a different part of the garage.</p></div>
+<div id="scene">
+<img id="model" alt="Reconstructed geometry"><img id="scan" alt="Point cloud from the same viewpoint">
+<div id="bar"><span><svg class="arrow" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6"/></svg></span></div>
+<input type="range" id="slider" aria-label="Show more of the scan" value="40" min="0" max="100">
+<span class="chip" id="left">Point cloud</span><span class="chip" id="right">IFC model</span>
+<button id="wipeRun" aria-label="Sweep across comparison" title="Sweep across comparison"><svg viewBox="0 0 20 20"><path d="M3 10h14M7 6l-4 4 4 4m6-8 4 4-4 4"/></svg>Reveal</button>
+<button class="cta" id="inspect" disabled>Explore in 3D <svg><use href="#arrow"/></svg></button>
+</div>
+<div id="filmstrip" aria-label="A1 viewpoints"></div>
+<div class="row" id="meta"><div class="flex">
+<button class="control" id="prev" aria-label="Previous scan">←</button><select id="area" aria-label="Choose one of 17 surveys"></select><button class="control" id="next" aria-label="Next scan">→</button><span id="num"></span></div>
+<div class="flex"><button id="leafLink" hidden>Check doors ↗</button><p id="info" aria-live="polite"></p></div></div>
+<div role="status" id="status"></div>
+<section id="toolsLab">
+<div class="label">Live checks &nbsp; / &nbsp; Garage A1</div>
+<h2>Two questions for coordination</h2>
+<div class="studies">
+<button data-open="section"><img id="clearanceCard" alt="Vertical cut through the garage with the low point at bay 098"><div><h3>What sits below 2.4 metres?</h3><p>Move a section through the model and inspect the scan at each low point. Change the test height to build a BCF issue list for the affected bays.</p><span>Check seven bays ↗</span></div></button>
+<button data-open="quality"><img id="evidenceCard" alt="Point agreement by component in the garage"><div><h3>Which elements need a closer look?</h3><p>Adjust the tolerance, filter the 674 physical elements and isolate an object. Export a schedule that ties every result to an IFC identifier.</p><span>Explore model evidence ↗</span></div></button>
+</div></section>
+<section id="garage">
+<div class="label">01 &nbsp; / &nbsp; Underground garage A1</div>
+<h2>What the scan supports</h2>
+<div class="stats">
+<div><b>36.56M</b><p>Source points in garage A1</p></div>
+<div><b>674</b><p>Physical elements in the detailed IFC</p></div>
+<div><b>98.42%</b><p>Reserved points within 20 mm of any IFC face</p></div>
+<div><b>81.33%</b><p>Reserved pipe points within 20 mm of a pipe</p></div>
+</div>
+<p>Large slabs and walls dominate the overall fit. Check individual elements against the scan before accepting them. These figures measure agreement within one survey.</p>
+<div class="cards">
+<button data-open="page=openings&amp;opening=DOR-001"><img class="art" id="doorpic" alt="Measured double door">
+<h3>Three wall openings</h3><p>Inspect the two visible panels, the empty frame and the open passage. Compare the original solid wall with the corrected cut.</p><span class="row">Check the openings <svg class="arrow"><use href="#arrow"/></svg></span></button>
+<button data-open="view=pipe&amp;mode=split&amp;part=PIP-011&amp;station=28"><img class="art" id="pipepic" alt="Overhead pipe runs in A1" style="object-position:50% 23%">
+<h3>163.59 mm outside diameter</h3><p>Follow pipe PIP-011 through 55 fitted sections. The outer surface can include insulation. 30 of 102 straight pipes and 2 of 22 bends passed the repeatability check.</p><span class="row">Inspect a cross section <svg class="arrow"><use href="#arrow"/></svg></span></button>
+<button data-open="page=review"><img class="art" id="checkpic" alt="Colour-coded deviation view from garage A1">
+<h3>14 pipe ends to review</h3><p>Find the open ends, inspect nearby geometry and record a decision. Geometric contact alone cannot confirm a physical connection.</p><span class="row">Open the review queue <svg class="arrow"><use href="#arrow"/></svg></span></button>
+</div></section>
+<section id="apartments" class="split panel">
+<div><div class="label">02 &nbsp; / &nbsp; Apartments C and D</div><h2>Compare against a manually built IFC</h2>
+<p>Switch between the headset scan, Photonion’s reconstruction and the authors’ reference model. Examine wall positions, room outlines and individual opening sizes.</p>
+<div class="flex"><button class="cta lime" data-open="ApartmentC">Apartment C <svg><use href="#arrow"/></svg></button><button class="cta" data-open="ApartmentD">Apartment D <svg><use href="#arrow"/></svg></button></div></div>
+<aside><h3>What to check</h3><div>Floor plan <span>Wall alignment</span></div><div>Openings <span>Width and height</span></div><div>3D view <span>Scan overlay</span></div>
+<p>The models share survey data and an estimated alignment. Use the comparison to spot differences. Independent site control is still needed.</p></aside></section>
+<section id="checks">
+<div class="label">03 &nbsp; / &nbsp; Validation</div>
+<h2>How many doors did we find?</h2>
+<div class="stats">
+<div><b>79 / 112</b><p>Reference door locations matched</p></div>
+<div><b>33</b><p>Reference doors missed</p></div>
+<div><b>5</b><p>Extra detections</p></div>
+<div><b>38 / 79</b><p>Matches within 50 mm on both width and height</p></div></div>
+<p>These are automatic results from 15 development scan pairs, including repeat captures. The apartment viewer also shows reviewed geometry. Location matches alone do not establish dimensional accuracy.</p>
+<details><summary>Results by scan and the separate test in The Hague</summary>
+<p>77 hosted locations and two observed door leaves matched a reference. Five unclassified surrounds were excluded. A match requires a horizontal centre difference of at most 250 mm, direction within 15°, at least 50% span overlap and sill difference below 380 mm.</p>
+<div style="overflow:auto"><table><thead><tr><th>Scan</th><th>Reference</th><th>Matched</th><th>Missed</th><th>Extra</th></tr></thead><tbody id="tests"></tbody></table></div>
+<p><strong>The Hague garage, SUM4Re.</strong> The reconstruction was frozen before opening the reference IFC. None of 12 proposals matched the 20 reference doors on the selected level. Fifteen door regions had no nearby reserved points. Registration and scan coverage remain unresolved. Only 34.5% of the 2.25 million reserved points fell within 20 mm of the shell.</p>
+</details>
+<details><summary>Survey coverage, limitations and credits</summary>
+<p>The comparison at the top uses 17 areas with 405,254,378 source points. Garage A1 includes the interactive detailed model and sampled points. The other five garage areas and eleven construction stations have paired surface previews and interactive 3D point samples. The 3D samples are rounded to 1 mm for display. A3, A4 and A5 also include interactive door studies. P95 is the distance within which 95% of reserved points fall from the nearest model or mesh surface.</p>
+<p>In A1, 7,199,974 of 7,315,306 reserved points lie within 20 mm of the nearest IFC face. In reverse, 45.02% of sampled model surface positions lie within 20 mm of survey evidence, including surfaces hidden from view. These checks cannot certify model completeness, LOD or fabrication tolerances.</p>
+<p>Public data used in the presentation comes from the Underground Garage Point Cloud Dataset by Yue et al., Rohbau3D by Rauch and Braml and the HoloLens 2 apartment dataset by Fernández Copóns et al. This demonstration does not imply their endorsement. See the credits for licences and changes.</p>
+<p>Additional evaluation sources include Indoor Bench (indoor-bench.github.io/indoor-bench/), CRASLab, LivingBIM and SUM4Re (Zenodo records 7948116, 17934615 and 23808860). Only summary results are shown for these studies.</p>
+<button class="action" data-download="NOTICE.txt">Download credits and licences ↓</button></details></section>
+<section id="handoff" class="split">
+<div><div class="label">04 &nbsp; / &nbsp; File handoff</div><h2>Take the model into review</h2><p>Open the detailed IFC, then follow links from the schedules to inspect 14 open pipe ends, 35 service gaps and seven parking bays. The review pack includes the base IFC for the pipe issues. Raw surveys and native Revit files are excluded.</p>
+<button class="cta" id="pack"><svg aria-hidden="true"><use href="#down"/></svg><span>Download A1 review pack</span></button>
+<div id="packStatus" role="status">ZIP · Model, review links, evidence and brief</div>
+<div class="pack-links"><button class="action" data-download="Photonion-Garage-A1.pdf">Three-page brief ↓</button><button class="action" data-open="page=handover">All garage reports ↗</button></div></div>
+<div class="downloads" id="files"></div>
+</section>
+<section id="pilot"><div class="label">Proposed pilot &nbsp; / &nbsp; Walter AEC</div>
+<h2>One typical bay and one congested bay</h2>
+<p style="margin-top:17px">Agree on tolerances and required element types before modelling. Hold back the finished reference, then measure missing elements, dimensional errors and the time a modeller needs to bring each bay to acceptance.</p></section>
+</main>
+<footer><span>Photonion &nbsp; / &nbsp; Public benchmark demonstration &nbsp; · &nbsp; December 2026</span><button data-download="NOTICE.txt">Credits and licences ↓</button><a href="#top">Back to top ↑</a></footer>
+<dialog id="viewer" aria-label="Interactive inspection"><div class="row">
+<div class="flex"><button id="back">← Back</button><button id="full" aria-label="Toggle full screen" title="Full screen">⛶</button><button id="share" title="Copy a link that reopens this view">Copy link</button></div>
+<span id="heading"></span><select id="steps" aria-label="Tour step" hidden></select>
+<div class="flex"><span id="nextLabel"></span><button id="retreat" aria-label="Previous tour step">←</button><button id="advance">Next →</button></div>
+<div id="progress"></div></div><div id="frame"></div><div class="notice" id="viewNote" role="alert" hidden><p></p><button aria-label="Dismiss">×</button></div><div id="net" role="status" hidden><span></span><i><b></b></i></div></dialog>
+<script src="live.js" defer></script>
+<script src="handoff.js" defer></script>
+</body></html>
+
